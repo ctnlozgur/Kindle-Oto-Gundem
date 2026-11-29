@@ -1,0 +1,25 @@
+name: Daily Kindle Newspaper
+
+on:
+  schedule:
+    - cron: '30 3 * * *'  # Her gün UTC 03:30 (TSİ 06:30)
+  workflow_dispatch:       # İstediğiniz an manuel tetikleme butonu
+
+jobs:
+  build-and-send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bağımlılıkları Yükle
+        run: pip install feedparser beautifulsoup4 pyyaml ebooklib google-genai
+      - name: Gazeteyi Üret ve Gönder
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
+          KINDLE_EMAIL: ${{ secrets.KINDLE_EMAIL }}
+        run: python main.py
