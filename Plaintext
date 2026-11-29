@@ -1,0 +1,11 @@
+kindle_daily_digest/
+├── .github/
+│   └── workflows/
+│       └── daily_digest.yml   # Sabah 06:30 otomasyonu
+├── config.yaml                # RSS kaynakları ve ilgi alanı filtreleri
+├── main.py                    # Orkestratör (Ana akış)
+├── fetcher.py                 # RSS okuyucu ve metin temizleyici
+├── editor.py                  # LLM API ile özetleme ve gazete formatlama
+├── publisher.py               # EPUB oluşturucu (İçindekiler + CSS dizgi)
+├── mailer.py                  # @kindle.com SMTP göndericisi
+└── requirements.txt           # Bağımlılıklar
