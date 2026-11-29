@@ -1,0 +1,19 @@
+user_profile:
+  interests: >
+    Ürün yönetimi stratejileri, dinamik fiyatlandırma algoritmaları,
+    uzay gözlemleri ve astrofizik keşifleri, mekanik saatçilik haberleri,
+    küresel ekonomi ve teknoloji trendleri.
+  tone: "Analitik, net, gereksiz sıfatlardan arındırılmış, Executive Briefing tadında."
+
+feeds:
+  - category: "Teknoloji & Ürün"
+    urls:
+      - "https://news.ycombinator.com/rss"
+      - "https://www.lennysnewsletter.com/feed"
+  - category: "Bilim & Uzay"
+    urls:
+      - "https://www.nasa.gov/rss/dyn/breaking_news.rss"
+      - "https://phys.org/rss-feed/space-news/"
+  - category: "Gündem & Ekonomi"
+    urls:
+      - "https://feeds.bbci.co.uk/turkce/rss.xml"
